@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Oasis — Вхід</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, sans-serif; background: #f0f4ff; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,122,255,0.1); width: 360px; }
+        .logo { text-align: center; font-size: 28px; font-weight: 800; color: #007AFF; margin-bottom: 30px; }
+        input { width: 100%; padding: 14px 18px; border: 1px solid #ddd; border-radius: 12px; font-size: 15px; margin-bottom: 14px; outline: none; transition: 0.2s; }
+        input:focus { border-color: #007AFF; }
+        button { width: 100%; padding: 14px; background: #007AFF; color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        button:hover { background: #0056CC; transform: scale(1.02); }
+        .error { color: red; font-size: 13px; margin-bottom: 10px; text-align: center; }
+        .link { text-align: center; margin-top: 16px; font-size: 14px; color: #666; }
+        .link a { color: #007AFF; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo">🌴 Oasis</div>
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+        <form method="POST">
+            <input type="text" name="username" placeholder="Ім'я користувача" required>
+            <input type="password" name="password" placeholder="Пароль" required>
+            <button type="submit">Увійти</button>
+        </form>
+        <div class="link">Немає акаунту? <a href="/register">Створити</a></div>
+    </div>
+</body>
+</html>
